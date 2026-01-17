@@ -1,0 +1,64 @@
+행동 전략 vs 생성 전략
+
+행동 전략 → 이미 있는 객체가 "어떻게 행동할지" 바꿈
+
+ex) pay, move, sort
+return 값이 없을 수도 있고, 있어도 됨 (핵심은 행동을 바꾸는 것)
+
+```
+class SortStrategy:
+    def sort(self, data: list) -> list:
+        raise NotImplementedError()
+
+class QuickSort(SortStrategy):
+    def sort(self, data):
+        print("퀵정렬 실행")
+        return sorted(data)  # 여기서 return 있음
+
+class BubbleSort(SortStrategy):
+    def sort(self, data):
+        print("버블정렬 실행")
+        return sorted(data)  # 단순 예시
+
+class Sorter:
+    def __init__(self, strategy: SortStrategy):
+        self._strategy = strategy
+
+    def do_sort(self, data):
+        return self._strategy.sort(data)
+
+# 사용
+s = Sorter(QuickSort())
+print(s.do_sort([3,1,2]))  # 퀵정렬 실행 → [1,2,3]
+```
+
+
+생성 전략 → 어떤 객체를 만들지 바꿈
+
+```
+class Dog: pass
+class Cat: pass
+
+class SimpleFactory:
+    def create(self, kind: str):
+        if kind == "dog":
+            return Dog()
+        elif kind == "cat":
+            return Cat()
+        else:
+            raise ValueError("Unknown")
+
+class AnimalStore:
+    def __init__(self, factory):
+        self._factory = factory
+
+    def order(self, kind):
+        return self._factory.create(kind)
+
+# 사용
+store = AnimalStore(SimpleFactory())
+animal = store.order("dog")  # Dog 객체 생성
+```
+
+ex) create_animal, make_product
+return 값이 "객체"

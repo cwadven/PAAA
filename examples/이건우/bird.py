@@ -1,6 +1,6 @@
 import os
 import sys
-import random
+import random_names
 import time
 import pygame
 

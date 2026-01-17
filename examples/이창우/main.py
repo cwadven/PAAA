@@ -4,6 +4,7 @@
 
 # --- 날기 전략 ---
 class FlyBehavior:
+
     def fly(self): pass
 
 class AcrobatFly(FlyBehavior):

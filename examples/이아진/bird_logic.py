@@ -1,5 +1,5 @@
 import pandas as pd
-import random
+import random_names
 
 def bird_cry_list() -> list[dict]:
     '''
